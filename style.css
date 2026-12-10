@@ -1,0 +1,120 @@
+:root {
+    --ngi-red: #991b1b;
+    --ngi-red-bright: #dc2626;
+    --ngi-gold: #f59e0b;
+    --ngi-bg: #020617;
+    --glass-bg: rgba(15, 23, 42, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--ngi-bg);
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(153, 27, 27, 0.18), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(245, 158, 11, 0.08), transparent 35%);
+    background-attachment: fixed;
+}
+
+.font-display {
+    font-family: 'Cinzel', Georgia, serif;
+}
+
+/* Dark Glassmorphism Surfaces */
+.glass-nav {
+    background: rgba(2, 6, 23, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+}
+
+.glass-panel {
+    background: rgba(30, 41, 59, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Navigation States */
+.nav-link {
+    color: #cbd5e1;
+}
+
+.nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.nav-link.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(185, 28, 28, 0.85), rgba(127, 29, 29, 0.9));
+    border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+.nav-link-mobile {
+    color: #cbd5e1;
+}
+
+.nav-link-mobile.active {
+    color: #ffffff;
+    background-color: rgba(185, 28, 28, 0.6);
+}
+
+/* Admin Dashboard Tabs */
+.admin-tab-btn {
+    background: rgba(30, 41, 59, 0.6);
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.2s ease;
+}
+
+.admin-tab-btn:hover {
+    background: rgba(51, 65, 85, 0.8);
+    color: #ffffff;
+}
+
+.admin-tab-btn.active {
+    background: #b91c1c;
+    color: #ffffff;
+    border-color: rgba(252, 165, 165, 0.4);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #991b1b;
+}
+
+/* Smooth View Transition */
+.view-section {
+    animation: fadeInView 0.25s ease-out;
+}
+
+@keyframes fadeInView {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
