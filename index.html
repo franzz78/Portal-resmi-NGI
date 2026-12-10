@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#991B1B">
+    <meta name="description" content="Portal Resmi Pemerintahan NGI || Republic Indonesia - Sistem Informasi Kenegaraan Terpadu">
+    <title>NGI || Republic Indonesia — Portal Resmi Pemerintahan</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" id="dynamicFavicon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/National_emblem_of_Indonesia_Garuda_Pancasila.svg/512px-National_emblem_of_Indonesia_Garuda_Pancasila.svg.png">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-red-700 selection:text-white">
+
+    <!-- Top State Banner -->
+    <div class="bg-gradient-to-r from-red-900 via-red-800 to-slate-900 border-b border-red-500/30 text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-semibold tracking-wider uppercase text-red-100">Portal Resmi Kenegaraan</span>
+                <span class="hidden sm:inline text-red-300">|</span>
+                <span id="siteMottoTop" class="hidden sm:inline text-slate-200">Bhinneka Tunggal Ika — Berdaulat, Adil, dan Makmur</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="liveClock" class="font-mono text-slate-200">Memuat waktu...</span>
+                <span id="connectionStatus" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <i class="fa-solid fa-wifi mr-1"></i> RTDB Terhubung
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Identity -->
+                <a href="#beranda" data-nav="beranda" class="flex items-center gap-3.5 group">
+                    <div class="relative w-12 h-12 rounded-xl bg-gradient-to-br from-red-700 to-red-950 p-1.5 border border-amber-400/40 shadow-lg shadow-red-950/50 flex items-center justify-center overflow-hidden">
+                        <img id="siteLogoImg" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/National_emblem_of_Indonesia_Garuda_Pancasila.svg/512px-National_emblem_of_Indonesia_Garuda_Pancasila.svg.png" alt="Lambang NGI" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="siteTitleHeader" class="font-display font-bold text-lg sm:text-xl tracking-wide text-white">NGI || REPUBLIC INDONESIA</span>
+                        </div>
+                        <p id="siteSubtitleHeader" class="text-xs text-red-300 font-medium tracking-wider uppercase">Sistem Informasi Pemerintahan Nasional</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1" id="desktopNav">
+                    <button data-nav="beranda" class="nav-link active px-3.5 py-2 rounded-lg text-sm font-medium transition">Beranda</button>
+                    <button data-nav="kepresidenan" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition">Kepresidenan</button>
+                    <button data-nav="kabinet" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition">Kabinet & Kementerian</button>
+                    <button data-nav="berita" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition">Berita & Pengumuman</button>
+                    <button data-nav="agenda" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition">Agenda</button>
+                    <button data-nav="regulasi" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition">Regulasi & Dokumen</button>
+                    <button data-nav="galeri" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition">Galeri</button>
+                </nav>
+
+                <!-- Auth & Mobile Controls -->
+                <div class="flex items-center gap-2.5">
+                    <button id="btnAdminPanel" class="hidden px-3.5 py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 text-xs font-bold tracking-wide uppercase transition flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Dashboard</span>
+                    </button>
+                    <button id="btnAuthAction" class="px-4 py-2 rounded-lg bg-red-700 hover:bg-red-600 text-white text-xs font-bold tracking-wide uppercase shadow-md shadow-red-900/40 border border-red-500/40 transition flex items-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span id="authBtnLabel">Login Pejabat</span>
+                    </button>
+                    <button id="btnMobileMenu" class="lg:hidden p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10" aria-label="Buka Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-slate-900/95 backdrop-blur-xl px-4 py-4 space-y-1.5">
+            <button data-nav="beranda" class="nav-link-mobile w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium">Beranda</button>
+            <button data-nav="kepresidenan" class="nav-link-mobile w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium">Kepresidenan</button>
+            <button data-nav="kabinet" class="nav-link-mobile w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium">Kabinet & Kementerian</button>
+            <button data-nav="berita" class="nav-link-mobile w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium">Berita & Pengumuman</button>
+            <button data-nav="agenda" class="nav-link-mobile w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium">Agenda Kenegaraan</button>
+            <button data-nav="regulasi" class="nav-link-mobile w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium">Regulasi & Dokumen</button>
+            <button data-nav="galeri" class="nav-link-mobile w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium">Galeri Dokumentasi</button>
+        </div>
+    </header>
+
+    <!-- Realtime Breaking Announcement Ticker -->
+    <div id="announcementBar" class="hidden bg-amber-500/10 border-b border-amber-500/30 py-2.5 px-4">
+        <div class="max-w-7xl mx-auto flex items-center gap-3 overflow-hidden">
+            <span class="shrink-0 px-2.5 py-0.5 rounded bg-amber-500 text-slate-950 font-extrabold text-[11px] uppercase tracking-wider">
+                Pengumuman Resmi
+            </span>
+            <div id="announcementTickerText" class="text-sm text-amber-100 font-medium truncate">
+                Memuat pengumuman terbaru...
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 min-h-[75vh]">
+
+        <!-- SECTION: BERANDA -->
+        <section id="view-beranda" class="view-section space-y-10">
+            <!-- Hero Banner -->
+            <div class="relative rounded-3xl overflow-hidden border border-white/10 glass-card p-6 sm:p-10 lg:p-12">
+                <div class="absolute inset-0 bg-gradient-to-br from-red-900/40 via-slate-900/80 to-slate-950 pointer-events-none"></div>
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/20 border border-red-500/40 text-red-200 text-xs font-bold uppercase tracking-widest">
+                            <i class="fa-solid fa-landmark"></i> Republik Indonesia — NGI
+                        </div>
+                        <h1 id="heroHeadline" class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+                            Kedaulatan, Transparansi, dan Pelayanan Publik Terpadu
+                        </h1>
+                        <p id="heroDescription" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                            Portal resmi pemerintahan NGI || Republic Indonesia menyajikan informasi struktur kepemimpinan negara, susunan kabinet, produk hukum, serta berita kenegaraan secara waktu nyata.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button data-nav="kabinet" class="px-5 py-3 rounded-xl bg-red-700 hover:bg-red-600 text-white font-semibold text-sm shadow-lg shadow-red-900/40 transition flex items-center gap-2">
+                                <i class="fa-solid fa-building-columns"></i> Struktur Kabinet
+                            </button>
+                            <button data-nav="regulasi" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition flex items-center gap-2">
+                                <i class="fa-solid fa-scale-balanced"></i> Arsip Regulasi
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Leadership Quick Cards (Presidency & Vice Presidency Realtime) -->
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                        <div id="homePresidentCard" class="glass-panel rounded-2xl p-4 border border-red-500/30 flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-xl bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+                                <i class="fa-solid fa-user-tie text-2xl text-slate-500"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-red-400">Presiden Republik</span>
+                                <h3 class="font-bold text-white text-base truncate">Belum Ditetapkan</h3>
+                                <p class="text-xs text-slate-400 truncate">Menunggu pembaruan database</p>
+                            </div>
+                        </div>
+
+                        <div id="homeVicePresidentCard" class="glass-panel rounded-2xl p-4 border border-amber-500/30 flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-xl bg-slate-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+                                <i class="fa-solid fa-user-tie text-2xl text-slate-500"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Wakil Presiden Republik</span>
+                                <h3 class="font-bold text-white text-base truncate">Belum Ditetapkan</h3>
+                                <p class="text-xs text-slate-400 truncate">Menunggu pembaruan database</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Realtime Statistical Counter Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="glass-card rounded-2xl p-5 border border-white/10">
+                    <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase">
+                        <span>Kementerian</span>
+                        <i class="fa-solid fa-landmark-dome text-red-400 text-base"></i>
+                    </div>
+                    <div id="statMinistries" class="text-3xl font-extrabold text-white mt-2">0</div>
+                    <p class="text-xs text-slate-400 mt-1">Aktif dalam kabinet</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 border border-white/10">
+                    <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase">
+                        <span>Lembaga Negara</span>
+                        <i class="fa-solid fa-building-shield text-amber-400 text-base"></i>
+                    </div>
+                    <div id="statInstitutions" class="text-3xl font-extrabold text-white mt-2">0</div>
+                    <p class="text-xs text-slate-400 mt-1">Institusi terdaftar</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 border border-white/10">
+                    <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase">
+                        <span>Berita Resmi</span>
+                        <i class="fa-solid fa-newspaper text-sky-400 text-base"></i>
+                    </div>
+                    <div id="statNews" class="text-3xl font-extrabold text-white mt-2">0</div>
+                    <p class="text-xs text-slate-400 mt-1">Publikasi kenegaraan</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 border border-white/10">
+                    <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase">
+                        <span>Regulasi & Dokumen</span>
+                        <i class="fa-solid fa-file-signature text-emerald-400 text-base"></i>
+                    </div>
+                    <div id="statRegulations" class="text-3xl font-extrabold text-white mt-2">0</div>
+                    <p class="text-xs text-slate-400 mt-1">Arsip hukum aktif</p>
+                </div>
+            </div>
+
+            <!-- Latest News & Upcoming Agendas Preview -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-display text-xl font-bold text-white flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-red-600 rounded-full"></span> Berita Kenegaraan Terbaru
+                        </h2>
+                        <button data-nav="berita" class="text-xs font-semibold text-red-400 hover:text-red-300">Lihat Semua &rarr;</button>
+                    </div>
+                    <div id="homeNewsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="glass-card rounded-2xl p-6 text-center text-slate-400 text-sm col-span-full">
+                            Memuat berita dari Firebase Realtime Database...
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-display text-xl font-bold text-white flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-amber-500 rounded-full"></span> Agenda Terdekat
+                        </h2>
+                        <button data-nav="agenda" class="text-xs font-semibold text-amber-400 hover:text-amber-300">Kalender &rarr;</button>
+                    </div>
+                    <div id="homeAgendasList" class="space-y-3">
+                        <div class="glass-card rounded-2xl p-6 text-center text-slate-400 text-sm">
+                            Memuat agenda kenegaraan...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: KEPRESIDENAN -->
+        <section id="view-kepresidenan" class="view-section hidden space-y-8">
+            <div class="border-b border-white/10 pb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-red-400">Lembaga Kepresidenan</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Presiden & Wakil Presiden Republik</h2>
+                <p class="text-sm text-slate-400 mt-1">Data profil resmi pimpinan tertinggi pemerintahan yang tersinkronisasi secara langsung.</p>
+            </div>
+            <div id="presidencyDetailContainer" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Diisi realtime dari ngi/presidency dan ngi/vicePresidency -->
+            </div>
+        </section>
+
+        <!-- SECTION: KABINET, KEMENTERIAN & LEMBAGA -->
+        <section id="view-kabinet" class="view-section hidden space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-red-400">Eksekutif & Institusi</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Susunan Kabinet, Kementerian & Lembaga</h2>
+                </div>
+                <div class="w-full sm:w-72">
+                    <input type="text" id="searchCabinetInput" placeholder="Cari kementerian, lembaga, atau pejabat..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-red-500">
+                </div>
+            </div>
+
+            <!-- Susunan Kabinet & Pejabat -->
+            <div class="space-y-4">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-users-rectangle text-red-400"></i> Susunan Kabinet & Pejabat Tinggi
+                </h3>
+                <div id="cabinetListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+
+            <!-- Direktori Kementerian -->
+            <div class="space-y-4 pt-4">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-landmark text-amber-400"></i> Direktori Kementerian Negara
+                </h3>
+                <div id="ministriesListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+
+            <!-- Lembaga Pemerintah -->
+            <div class="space-y-4 pt-4">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-building-shield text-sky-400"></i> Lembaga & Badan Negara
+                </h3>
+                <div id="institutionsListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- SECTION: BERITA & PENGUMUMAN -->
+        <section id="view-berita" class="view-section hidden space-y-8">
+            <div class="border-b border-white/10 pb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-red-400">Pusat Informasi Publik</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Berita & Pengumuman Resmi</h2>
+            </div>
+
+            <!-- Pengumuman Resmi -->
+            <div class="space-y-4">
+                <h3 class="text-lg font-bold text-amber-400 flex items-center gap-2">
+                    <i class="fa-solid fa-bullhorn"></i> Pengumuman Resmi Pemerintah
+                </h3>
+                <div id="announcementsFullList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- Daftar Berita -->
+            <div class="space-y-4 pt-4">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-newspaper text-red-400"></i> Siaran Pers & Berita Kenegaraan
+                </h3>
+                <div id="newsFullGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- SECTION: AGENDA -->
+        <section id="view-agenda" class="view-section hidden space-y-8">
+            <div class="border-b border-white/10 pb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Jadwal Kenegaraan</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Kalender & Agenda Pemerintahan</h2>
+            </div>
+            <div id="agendasFullGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- SECTION: REGULASI & DOKUMEN -->
+        <section id="view-regulasi" class="view-section hidden space-y-8">
+            <div class="border-b border-white/10 pb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Jaringan Dokumentasi & Informasi Hukum</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Regulasi, Undang-Undang & Dokumen Publik</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-gavel text-red-400"></i> Peraturan & Regulasi Negara
+                    </h3>
+                    <div id="regulationsList" class="space-y-3"></div>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-folder-open text-amber-400"></i> Dokumen & Laporan Resmi
+                    </h3>
+                    <div id="documentsList" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: GALERI & DOKUMENTASI -->
+        <section id="view-galeri" class="view-section hidden space-y-8">
+            <div class="border-b border-white/10 pb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Arsip Visual Kenegaraan</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Galeri & Dokumentasi Kegiatan</h2>
+            </div>
+            <div id="galleriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- SECTION: ADMIN & EDITOR CONTROL PANEL (AUTHENTICATED) -->
+        <section id="view-dashboard" class="view-section hidden space-y-6">
+            <div class="glass-card rounded-2xl p-6 border border-amber-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="userRoleBadge" class="px-2.5 py-0.5 rounded bg-amber-500 text-slate-950 font-extrabold text-xs uppercase">ROLE</span>
+                        <span id="userUidDisplay" class="text-xs font-mono text-slate-400">UID: -</span>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold text-white mt-1">Pusat Kendali Database NGI</h2>
+                    <p id="userEmailDisplay" class="text-sm text-slate-300">-</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="btnInitializeNamespace" class="hidden px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider transition">
+                        <i class="fa-solid fa-database mr-1"></i> Inisialisasi Struktur NGI
+                    </button>
+                    <button data-nav="beranda" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition">
+                        Lihat Portal Publik
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Module Tabs -->
+            <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3" id="adminTabs">
+                <button data-admin-tab="presidency" class="admin-tab-btn active px-3.5 py-2 rounded-lg text-xs font-bold uppercase">Kepresidenan</button>
+                <button data-admin-tab="cabinet" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase">Kabinet & Pejabat</button>
+                <button data-admin-tab="ministries" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase">Kementerian & Lembaga</button>
+                <button data-admin-tab="news" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase">Berita</button>
+                <button data-admin-tab="announcements" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase">Pengumuman</button>
+                <button data-admin-tab="agendas" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase">Agenda</button>
+                <button data-admin-tab="regulations" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase">Regulasi & Dokumen</button>
+                <button data-admin-tab="galleries" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase">Galeri</button>
+                <button data-admin-tab="settings" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase">Pengaturan Web</button>
+                <button data-admin-tab="roles" class="admin-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase">Hak Akses & Audit</button>
+            </div>
+
+            <!-- Dynamic Admin Workspace -->
+            <div id="adminWorkspace" class="glass-card rounded-2xl p-6 border border-white/10">
+                <!-- Konten form dan tabel manajemen database dirender dinamis sesuai tab dan izin UID -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-slate-950/90 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="space-y-3">
+                    <h3 id="footerSiteTitle" class="font-display font-bold text-lg text-white">NGI || REPUBLIC INDONESIA</h3>
+                    <p id="footerDescription" class="text-sm text-slate-400 leading-relaxed">
+                        Sistem Informasi Kenegaraan Terpadu berbasis Firebase Realtime Database. Seluruh data dipublikasikan secara resmi dan terverifikasi.
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Navigasi Cepat</h4>
+                    <ul class="space-y-1.5 text-sm text-slate-400">
+                        <li><button data-nav="kepresidenan" class="hover:text-white transition">Lembaga Kepresidenan</button></li>
+                        <li><button data-nav="kabinet" class="hover:text-white transition">Kabinet & Kementerian</button></li>
+                        <li><button data-nav="regulasi" class="hover:text-white transition">Regulasi & Dokumen Hukum</button></li>
+                        <li><button data-nav="agenda" class="hover:text-white transition">Agenda Kenegaraan</button></li>
+                    </ul>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Informasi Sistem</h4>
+                    <p id="footerContact" class="text-sm text-slate-400">Sekretariat Negara NGI || Republic Indonesia</p>
+                    <p class="text-xs text-slate-500 font-mono">Namespace: ngi/ | Project: absensi-polri</p>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <p id="footerCopyright">&copy; 2026 NGI || Republic Indonesia. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p>Sinkronisasi Waktu Nyata Aktif</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-card w-full max-w-md rounded-2xl p-6 sm:p-8 border border-white/15 relative">
+            <button id="btnCloseLoginModal" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-xl bg-red-700/30 border border-red-500/40 text-red-400 flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-user-shield text-xl"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white">Otentikasi Pejabat & Admin</h3>
+                <p class="text-xs text-slate-400 mt-1">Masuk menggunakan akun Firebase Authentication resmi NGI</p>
+            </div>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">Email Resmi</label>
+                    <input type="email" id="loginEmail" required placeholder="pejabat@ngi.go.id" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-red-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-300 mb-1.5">Kata Sandi</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-white focus:outline-none focus:border-red-500">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-red-900/40 transition">
+                    Masuk ke Sistem
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- DETAIL READER MODAL -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-card w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl p-6 sm:p-8 border border-white/15 relative">
+            <button id="btnCloseDetailModal" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="detailModalContent" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- Application Script (ES Module) -->
+    <script type="module" src="./script.js"></script>
+</body>
+</html>
